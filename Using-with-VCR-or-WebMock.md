@@ -15,7 +15,7 @@ This is because the request to download the drivers is being blocked by them. Ad
 
 ```ruby
 VCR.configure do |config|
-  config.ignore_hosts = [
+  config.ignore_hosts [
     "chromedriver.storage.googleapis.com",
     "github.com/mozilla/geckodriver/releases",
     "selenium-release.storage.googleapis.com",
