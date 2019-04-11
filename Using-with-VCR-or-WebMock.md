@@ -37,6 +37,7 @@ allowed_sites = [
 WebMock.disable_net_connect!(allow_localhost: true, allow: allowed_sites)
 ```
 
-**Source**
+**Sources**
 
 https://github.com/titusfortner/webdrivers/issues/57
+https://github.com/titusfortner/webdrivers/issues/66
