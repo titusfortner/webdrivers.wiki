@@ -14,3 +14,4 @@ driver = Selenium::WebDriver.for :chrome, options: options
 **Source**
 
 https://github.com/titusfortner/webdrivers/issues/72
+https://github.com/heroku/heroku-buildpack-google-chrome#selenium
