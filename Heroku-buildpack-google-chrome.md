@@ -1,4 +1,4 @@
-When using `heroku-buildpack-google-chrome`, you need to set `Selenium::WebDriver::Chrome.path` to the path that `$GOOGLE_CHROME_BIN` points to on Heroku. This will allow `webdrivers` get the Chrome version and download the correct (compatible) `chromedriver`. 
+When using [`heroku-buildpack-google-chrome`](https://github.com/heroku/heroku-buildpack-google-chrome), you need to set `Selenium::WebDriver::Chrome.path` to the path that `$GOOGLE_CHROME_BIN` points to on Heroku. This will allow `webdrivers` get the Chrome version and download the correct (compatible) `chromedriver`. 
 
 Only use the `GOOGLE_CHROME_SHIM` to launch the browser.
 
