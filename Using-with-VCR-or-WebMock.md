@@ -4,40 +4,43 @@ You may get this error when using `webdrivers` with [VCR](https://github.com/vcr
 Selenium::WebDriver::Error::WebDriverError: unable to connect to chromedriver
 ```
 
-This is because the request to download the drivers is being blocked by them. Add the following download URLs to the list of `ignore_hosts` or `allowed_sites` to unblock them:
+This is because the request to the following download URLs is being blocked and the driver fails to download:
 
 * Chromedriver - `chromedriver.storage.googleapis.com`
 * Geckodriver - `github.com/mozilla/geckodriver/releases`
 * IEDriverServer - `selenium-release.storage.googleapis.com`
 * MicrosoftWebDriver - `developer.microsoft.com/en-us/microsoft-edge/tools/webdriver`
 
+Use the gem specific code below to grab a list of these URLs and add them to the list of `ignore_hosts` or `allowed_sites` to unblock them:
+
 ### VCR
 
 ```ruby
-VCR.configure do |config|
-  config.ignore_hosts(
-    "chromedriver.storage.googleapis.com",
-    "github.com/mozilla/geckodriver/releases",
-    "selenium-release.storage.googleapis.com",
-    "developer.microsoft.com/en-us/microsoft-edge/tools/webdriver"
-  )
-end
+# With activesupport gem
+driver_urls = Webdrivers::Common.subclasses.map(&:base_url)
+
+# Without activesupport gem
+driver_urls = (ObjectSpace.each_object(Webdrivers::Common.singleton_class).to_a - [Webdrivers::Common]).map(&:base_url)
+
+VCR.configure { |config| config.ignore_hosts(*driver_urls) }
 ```
 
 ### WebMock
 
 ```ruby
-allowed_sites = [
-  "https://chromedriver.storage.googleapis.com",
-  "https://github.com/mozilla/geckodriver/releases",
-  "https://selenium-release.storage.googleapis.com",
-  "https://developer.microsoft.com/en-us/microsoft-edge/tools/webdriver"
-]
+# With activesupport gem
+driver_urls = Webdrivers::Common.subclasses.map(&:base_url)
 
-WebMock.disable_net_connect!(allow_localhost: true, allow: allowed_sites)
+# Without activesupport gem
+driver_urls = (ObjectSpace.each_object(Webdrivers::Common.singleton_class).to_a - [Webdrivers::Common]).map(&:base_url)
+
+WebMock.disable_net_connect!(allow_localhost: true, allow: driver_urls)
 ```
 
 **Sources**
 
-https://github.com/titusfortner/webdrivers/issues/57
+https://github.com/titusfortner/webdrivers/issues/109
+
 https://github.com/titusfortner/webdrivers/issues/66
+
+https://github.com/titusfortner/webdrivers/issues/57
