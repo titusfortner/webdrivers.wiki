@@ -14,15 +14,17 @@ This is because the request to the following download URLs is being blocked and 
 Use the gem specific code below to grab a list of these URLs and add them to the list of `ignore_hosts` or `allowed_sites` to unblock them:
 
 ### VCR
+require 'uri'
 
 ```ruby
 # With activesupport gem
-driver_urls = Webdrivers::Common.subclasses.map(&:base_url)
+driver_hosts = Webdrivers::Common.subclasses.map { |driver| URI(driver.base_url).host }
+
 
 # Without activesupport gem
-driver_urls = (ObjectSpace.each_object(Webdrivers::Common.singleton_class).to_a - [Webdrivers::Common]).map(&:base_url)
+driver_urls = (ObjectSpace.each_object(Webdrivers::Common.singleton_class).to_a - [Webdrivers::Common]).map { |driver| URI(driver.base_url).host }
 
-VCR.configure { |config| config.ignore_hosts(*driver_urls) }
+VCR.configure { |config| config.ignore_hosts(*driver_hosts) }
 ```
 
 ### WebMock
