@@ -23,7 +23,7 @@ driver_hosts = Webdrivers::Common.subclasses.map { |driver| URI(driver.base_url)
 
 
 # Without activesupport gem
-driver_urls = (ObjectSpace.each_object(Webdrivers::Common.singleton_class).to_a - [Webdrivers::Common]).map { |driver| URI(driver.base_url).host }
+driver_hosts = (ObjectSpace.each_object(Webdrivers::Common.singleton_class).to_a - [Webdrivers::Common]).map { |driver| URI(driver.base_url).host }
 
 VCR.configure { |config| config.ignore_hosts(*driver_hosts) }
 ```
