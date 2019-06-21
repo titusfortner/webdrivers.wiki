@@ -1,4 +1,4 @@
-**Update** (06/22/2019): The latest version of [`heroku/heroku-buildpack-google-chrome`](https://github.com/heroku/heroku-buildpack-google-chrome) no longer needs the workaround described below. We've updated the SHIM to support `webdrivers`. See [heroku/heroku-buildpack-google-chrome#73](https://github.com/heroku/heroku-buildpack-google-chrome/pull/73/) for more information.
+**Update** (06/21/2019): The latest version of [`heroku/heroku-buildpack-google-chrome`](https://github.com/heroku/heroku-buildpack-google-chrome) no longer needs the workaround described below. We've updated the SHIM to support `webdrivers`. See [heroku/heroku-buildpack-google-chrome#73](https://github.com/heroku/heroku-buildpack-google-chrome/pull/73/) for more information.
 
 This workaround now only applies to **CircleCI** (and other such services) where the custom shims do not respond to `--product-version`.
 
