@@ -4,9 +4,9 @@ This workaround now only applies to **CircleCI** (and other such services) where
 
 ------------------------------
 
-When using CircleCI, you need to set `Selenium::WebDriver::Chrome.path` to the path that `$GOOGLE_CHROME_BIN` points to. This will allow `webdrivers` get the Chrome version and download the correct (compatible) `chromedriver`. 
+When using CircleCI, you need to set `Selenium::WebDriver::Chrome.path` to the path that `$GOOGLE_CHROME_BIN` points to. This will allow `webdrivers` to get the Chrome version and download the correct (compatible) `chromedriver`. 
 
-Only use the `GOOGLE_CHROME_SHIM` to launch the browser.
+The `GOOGLE_CHROME_SHIM` should only be used to initialize the browser.
 
 ```ruby
 require 'webdrivers'
