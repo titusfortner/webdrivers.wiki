@@ -1,22 +1,21 @@
-**Update** (06/21/2019): The latest version of [`heroku/heroku-buildpack-google-chrome`](https://github.com/heroku/heroku-buildpack-google-chrome) no longer needs the workaround described below. We've updated the SHIM to support `webdrivers`. See [heroku/heroku-buildpack-google-chrome#73](https://github.com/heroku/heroku-buildpack-google-chrome/pull/73/) for more information.
+Use either of these options if you're using [`heroku-buildpack-google-chrome`](https://github.com/heroku/heroku-buildpack-google-chrome#selenium) to help `webdrivers` find the install path to Google Chrome.
 
-You'll still need to tell Selenium to use the shim provided by `heroku-buildpack-google-chrome` as described [here](https://github.com/heroku/heroku-buildpack-google-chrome#selenium).
+**Option 1**: Set the `WD_CHROME_PATH` environment variable to whatever `$GOOGLE_CHROME_SHIM` points to.
 
-This workaround now only applies to **CircleCI** (and other such services) where the custom shims do not respond to `--product-version`.
+```bash
+$ echo $GOOGLE_CHROME_SHIM
+=> /app/.apt/usr/bin/google-chrome-stable
 
-------------------------------
+$ RAILS_ENV=test bundle exec rake webdrivers:chromedriver:update WD_CHROME_PATH=/app/.apt/usr/bin/google-chrome-stable
+```
 
-When using CircleCI, you need to set `Selenium::WebDriver::Chrome.path` to the path that `$GOOGLE_CHROME_BIN` points to. This will allow `webdrivers` to get the Chrome version and download the correct (compatible) `chromedriver`. 
-
-The `GOOGLE_CHROME_SHIM` should then be used to initialize the browser.
+**Option 2**: Set `Selenium::WebDriver::Chrome.path` (in your code) to whatever `$GOOGLE_CHROME_SHIM` points to.
 
 ```ruby
 require 'webdrivers'
 
-Selenium::WebDriver::Chrome.path = ENV.fetch('GOOGLE_CHROME_BIN', nil) # This line is the workaround
-options = Selenium::WebDriver::Chrome::Options.new
-options.binary = ENV.fetch('GOOGLE_CHROME_SHIM', nil)
-driver = Selenium::WebDriver.for :chrome, options: options
+Selenium::WebDriver::Chrome.path = ENV.fetch('GOOGLE_CHROME_SHIM', nil)
+driver = Selenium::WebDriver.for :chrome
 ```
 
 **Source**
