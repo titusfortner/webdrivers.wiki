@@ -1,4 +1,4 @@
-[`heroku-buildpack-google-chrome`](https://github.com/heroku/heroku-buildpack-google-chrome#selenium) need to use either of these options to help `webdrivers` find the install path to Google Chrome on Heroku.
+[`heroku-buildpack-google-chrome`](https://github.com/heroku/heroku-buildpack-google-chrome#selenium) users need to use either of these options to help `webdrivers` find the install path to Google Chrome on Heroku.
 
 **Option 1**: Set the `WD_CHROME_PATH` environment variable to whatever `$GOOGLE_CHROME_SHIM` points to.
 
