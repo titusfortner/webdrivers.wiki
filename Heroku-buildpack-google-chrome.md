@@ -9,6 +9,15 @@ $ echo $GOOGLE_CHROME_SHIM
 $ RAILS_ENV=test bundle exec rake webdrivers:chromedriver:update WD_CHROME_PATH=/app/.apt/usr/bin/google-chrome-stable
 ```
 
+Or if you use Heroku CI with app.json :
+```
+"environments": {
+  "test": {
+    "env": {
+      "WD_CHROME_PATH": "/app/.apt/usr/bin/google-chrome-stable"
+    }
+```
+
 **Option 2**: Set `Selenium::WebDriver::Chrome.path` (in your code) to whatever `$GOOGLE_CHROME_SHIM` points to.
 
 ```ruby
