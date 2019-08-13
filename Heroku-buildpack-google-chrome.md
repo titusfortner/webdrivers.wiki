@@ -23,7 +23,7 @@ Or if you use Heroku CI with app.json :
 ```ruby
 require 'webdrivers'
 
-Selenium::WebDriver::Chrome.path = ENV.fetch('GOOGLE_CHROME_SHIM', nil)
+Selenium::WebDriver::Chrome.path = ENV['GOOGLE_CHROME_SHIM'] if ENV['GOOGLE_CHROME_SHIM'].present?
 driver = Selenium::WebDriver.for :chrome
 ```
 
