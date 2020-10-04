@@ -1,0 +1,1 @@
+If you're using the Chrome snap package, `webdrivers` will hang when it tries to retrieve the Chrome version. The workaround is to not use the snap package and install Chrome via `apt` instead. Check out the instructions by @berkes [here](https://github.com/titusfortner/webdrivers/issues/168#issuecomment-702579389).
