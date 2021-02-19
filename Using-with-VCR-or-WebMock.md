@@ -37,6 +37,8 @@ driver_urls = Webdrivers::Common.subclasses.map(&:base_url)
 # Without activesupport gem
 driver_urls = (ObjectSpace.each_object(Webdrivers::Common.singleton_class).to_a - [Webdrivers::Common]).map(&:base_url)
 
+driver_hosts << /geckodriver/
+
 # We've seen [a redirect](https://github.com/titusfortner/webdrivers/issues/204) to this domain
 driver_hosts += ["github-releases.githubusercontent.com"] # this is added
 
