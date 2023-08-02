@@ -1,3 +1,8 @@
+### Update
+The solutions here are not working for webdrivers 5.3 because chrome now has 2 "base_url" values, and for chromedriver 115+ it is looking for `googlechromelabs.github.io`. You will need to add this yourself, or switch to Selenium 4.11 and set the mocks on the `DriverFinder` class.
+
+### Description
+
 You may get this error when using `webdrivers` with [VCR](https://github.com/vcr/vcr) or [WebMock](https://github.com/bblimke/webmock) gem:
 
 ```ruby
@@ -6,7 +11,7 @@ Selenium::WebDriver::Error::WebDriverError: unable to connect to chromedriver
 
 This is because the request to the following download URLs is being blocked and the driver fails to download:
 
-* Chromedriver - `chromedriver.storage.googleapis.com`
+* Chromedriver - `chromedriver.storage.googleapis.com` or `googlechromelabs.github.io`
 * Geckodriver - `github.com/mozilla/geckodriver/releases`
 * IEDriverServer - `selenium-release.storage.googleapis.com`
 * MicrosoftWebDriver - `developer.microsoft.com/en-us/microsoft-edge/tools/webdriver`
