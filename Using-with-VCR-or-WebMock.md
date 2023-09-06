@@ -1,5 +1,5 @@
 ### Update
-The solutions here are not working for webdrivers 5.3 because chrome now has 2 "base_url" values, and for chromedriver 115+ it is looking for `googlechromelabs.github.io`. You will need to add this yourself, or switch to Selenium 4.11 and set the mocks on the `DriverFinder` class.
+The solutions here are [not working](https://github.com/titusfortner/webdrivers/issues/254) for webdrivers 5.3 because chrome now has 2 "base_url" values, and for chromedriver 115+ it is looking for `googlechromelabs.github.io`. You will need to add this yourself, or switch to Selenium 4.11 and set the mocks on the `DriverFinder` class.
 
 ### Description
 
